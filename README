@@ -1,0 +1,37 @@
+# FitPulse - Espace adhérent avec double authentification (TOTP)
+
+TP BTS SIO2 B3 - Cybersécurité. Site PHP/MySQL sans framework, avec 2FA par application d'authentification (TOTP).
+
+## Fonctionnalités
+- Inscription avec mot de passe haché (`password_hash`)
+- Connexion en deux étapes : mot de passe, puis code TOTP à 6 chiffres
+- QR code généré en local (SVG), sans requête externe
+- 5 essais maximum, puis retour à la page de connexion
+- `session_regenerate_id(true)` à la connexion effective
+- Codes de secours à usage unique (stockés hachés)
+- Espace adhérent protégé : planning et réservation de cours
+
+## Prérequis
+- PHP 8.2+ (extensions `mbstring`, `iconv`, `pdo_mysql`)
+- Composer
+- MySQL ou MariaDB
+- Une application d'authentification (Google Authenticator, Microsoft Authenticator, Aegis)
+
+## Installation
+```bash
+git clone https://github.com/<pseudo>/fitpulse.git
+cd fitpulse
+composer install
+cp db.example.php db.php
+mysql -u root -p < schema.sql
+php -S localhost:8000
+```
+Renseigner ses identifiants MySQL dans `db.php`, puis ouvrir http://localhost:8000/inscription.php.
+
+## Bibliothèques
+- robthree/twofactorauth
+- bacon/bacon-qr-code
+
+## Limites
+- Le secret TOTP est stocké en clair en base : en production, il faudrait le chiffrer au repos avec une clé conservée hors de la base.
+- La perte du téléphone impose le recours aux codes de secours.

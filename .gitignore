@@ -1,0 +1,7 @@
+/vendor/
+db.php
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
